@@ -1,0 +1,128 @@
+[
+    {
+        "id": "model_clf_v1",
+        "model_name": "고객 이탈 예측 모델",
+        "version": "1.0.1",
+        "type": "Classification",
+        "owner": "데이터 분석팀",
+        "description": "고객의 행동 데이터를 기반으로 이탈 가능성을 예측합니다.",
+        "deployed_at": "2024-07-10 14:30:00",
+        "status": "Healthy",
+        "environment": "Production",
+        "deployment_id": "dep-xyz-789",
+        "source_code_rev": "a1b2c3d4e5f6",
+        "artifact_path": "s3://mlops-models/customer_churn/v1.0.1",
+        "metrics": {
+            "accuracy": 0.915,
+            "precision": 0.887,
+            "recall": 0.942,
+            "f1_score": 0.914,
+            "latency_ms": 15.2,
+            "throughput_req_sec": 120
+        },
+        "performance_history": [
+            {"date": "2024-07-01", "accuracy": 0.92, "f1_score": 0.91},
+            {"date": "2024-07-03", "accuracy": 0.915, "f1_score": 0.905},
+            {"date": "2024-07-05", "accuracy": 0.908, "f1_score": 0.90},
+            {"date": "2024-07-07", "accuracy": 0.912, "f1_score": 0.908},
+            {"date": "2024-07-09", "accuracy": 0.915, "f1_score": 0.914}
+        ],
+        "data_monitoring": {
+            "drift_status": "No Drift",
+            "last_checked": "2024-07-13 08:00:00",
+            "feature_drifts": [],
+            "input_feature_distributions": {
+                "age": {
+                    "baseline": [25, 30, 35, 40, 45, 50, 55, 60],
+                    "current": [20, 28, 33, 38, 43, 48, 53, 58],
+                    "bins": ["<25", "25-30", "30-35", "35-40", "40-45", "45-50", "50-55", ">55"],
+                    "drift_score": 0.05
+                },
+                "income": {
+                    "baseline": [3000, 4000, 5000, 6000, 7000, 8000],
+                    "current": [3200, 4200, 5200, 6200, 7200, 8200],
+                    "bins": ["<3k", "3-4k", "4-5k", "5-6k", "6-7k", ">7k"],
+                    "drift_score": 0.02
+                }
+            }
+        },
+        "deployment_history": [
+            {"version": "1.0.1", "deployed_at": "2024-07-10 14:30:00", "deployer": "김철수", "status": "Success"},
+            {"version": "1.0.0", "deployed_at": "2024-07-01 10:00:00", "deployer": "김철수", "status": "Success"},
+            {"version": "0.9.5", "deployed_at": "2024-06-20 16:00:00", "deployer": "박영희", "status": "Failed", "error_msg": "Dependency conflict"}
+        ],
+        "logs": [
+            {"timestamp": "2024-07-13 08:50:00", "level": "INFO", "message": "Inference request processed: id=req12345"},
+            {"timestamp": "2024-07-13 08:50:05", "level": "INFO", "message": "Prediction for user 101: churn=False"},
+            {"timestamp": "2024-07-13 08:51:10", "level": "WARNING", "message": "High latency detected: 25ms for req12346"},
+            {"timestamp": "2024-07-12 18:00:00", "level": "INFO", "message": "Daily performance aggregation complete."}
+        ],
+        "configuration": {
+            "alert_thresholds": {
+                "accuracy_min": 0.90,
+                "latency_max_ms": 20
+            },
+            "alert_channels": ["slack", "email"],
+            "resource_allocation": {"cpu_cores": 2, "memory_gb": 4},
+            "service_endpoint": "https://api.example.com/models/churn/predict"
+        }
+    },
+    {
+        "id": "model_reg_v2",
+        "model_name": "부동산 가격 예측 모델",
+        "version": "2.1.0",
+        "type": "Regression",
+        "owner": "부동산팀",
+        "description": "지역 및 속성 데이터를 기반으로 주택 가격을 예측합니다.",
+        "deployed_at": "2024-07-11 09:15:00",
+        "status": "Degraded",
+        "environment": "Production",
+        "deployment_id": "dep-abc-456",
+        "source_code_rev": "f7g8h9i0j1k2",
+        "artifact_path": "s3://mlops-models/housing_price/v2.1.0",
+        "metrics": {
+            "mae": 15000,
+            "mse": 450000000,
+            "rmse": 21213,
+            "latency_ms": 20.1,
+            "throughput_req_sec": 80
+        },
+        "performance_history": [
+            {"date": "2024-07-05", "mae": 10000, "rmse": 10000},
+            {"date": "2024-07-07", "mae": 11000, "rmse": 11000},
+            {"date": "2024-07-09", "mae": 13000, "rmse": 13000},
+            {"date": "2024-07-11", "mae": 15000, "rmse": 15000}
+        ],
+        "data_monitoring": {
+            "drift_status": "Major Drift",
+            "last_checked": "2024-07-13 08:30:00",
+            "feature_drifts": ["zip_code", "num_rooms"],
+            "input_feature_distributions": {
+                "num_rooms": {
+                    "baseline": [10, 20, 30, 25, 15],
+                    "current": [5, 10, 20, 30, 35],
+                    "bins": ["1", "2", "3", "4", "5+"],
+                    "drift_score": 0.15
+                }
+            }
+        },
+        "deployment_history": [
+            {"version": "2.1.0", "deployed_at": "2024-07-11 09:15:00", "deployer": "박준영", "status": "Success"},
+            {"version": "2.0.0", "deployed_at": "2024-06-25 11:00:00", "deployer": "박준영", "status": "Success"}
+        ],
+        "logs": [
+            {"timestamp": "2024-07-13 08:52:00", "level": "INFO", "message": "Inference request processed: id=reg_req123"},
+            {"timestamp": "2024-07-13 08:52:15", "level": "ERROR", "message": "Input validation error: missing 'area' field for reg_req124"},
+            {"timestamp": "2024-07-13 08:53:00", "level": "INFO", "message": "Prediction for property ID 500: price=$350,000"}
+        ],
+        "configuration": {
+            "alert_thresholds": {
+                "rmse_max": 20000,
+                "drift_score_max": 0.1
+            },
+            "alert_channels": ["slack"],
+            "resource_allocation": {"cpu_cores": 1, "memory_gb": 2},
+            "service_endpoint": "https://api.example.com/models/housing/predict"
+        }
+    }
+]

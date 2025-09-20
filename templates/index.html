@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLOps 통합 대시보드</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>MLOps 통합 대시보드</h1>
+            <div class="global-summary">
+                <span>🟢 Healthy: {{ models | selectattr('status', 'equalto', 'Healthy') | list | length }}</span>
+                <span>🟠 Degraded: {{ models | selectattr('status', 'equalto', 'Degraded') | list | length }}</span>
+                <span>🔴 Unhealthy: {{ models | selectattr('status', 'equalto', 'Unhealthy') | list | length }}</span>
+                <button class="notification-btn">🔔 알림 (2)</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="nav-item active">대시보드</a>
+            <a href="#" class="nav-item">실험 관리</a>
+            <a href="#" class="nav-item">데이터 관리</a>
+            <a href="#" class="nav-item">설정</a>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <aside class="model-list-sidebar">
+            <h2>배포된 모델 목록</h2>
+            <div class="search-filter-area">
+                <input type="text" id="modelSearch" placeholder="모델 검색...">
+                <select id="statusFilter">
+                    <option value="">모든 상태</option>
+                    <option value="Healthy">Healthy</option>
+                    <option value="Degraded">Degraded</option>
+                    <option value="Unhealthy">Unhealthy</option>
+                </select>
+                <select id="typeFilter">
+                    <option value="">모든 타입</option>
+                    <option value="Classification">Classification</option>
+                    <option value="Regression">Regression</option>
+                </select>
+            </div>
+            <ul id="modelList">
+                {% if models %}
+                    {% for model in models %}
+                        <li class="model-item" data-model-id="{{ model.id }}">
+                            <span class="status-indicator status-{{ model.status | lower }}"></span>
+                            <div class="model-info">
+                                <strong>{{ model.model_name }}</strong> (v{{ model.version }}) <br>
+                                <small>상태: {{ model.status }} | 배포일: {{ model.deployed_at.split(' ')[0] }}</small>
+                            </div>
+                        </li>
+                    {% endfor %}
+                {% else %}
+                    <p>배포된 모델이 없습니다.</p>
+                {% endif %}
+            </ul>
+        </aside>
+
+        <section class="model-details-section" id="model-details-section">
+            <div class="model-detail-header">
+                <h2 id="modelNameDisplay">모델을 선택하여 상세 정보를 확인하세요.</h2>
+                <div class="action-buttons">
+                    <button class="action-btn">재배포</button>
+                    <button class="action-btn">롤백</button>
+                    <button class="action-btn">알림 설정</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-button active" data-tab="overview">개요</button>
+                <button class="tab-button" data-tab="performance">성능</button>
+                <button class="tab-button" data-tab="data">데이터</button>
+                <button class="tab-button" data-tab="deployment">배포</button>
+                <button class="tab-button" data-tab="logs">로그</button>
+                <button class="tab-button" data-tab="settings">설정</button>
+            </div>
+
+            <div id="tab-content" class="tab-content">
+                <p>로딩 중...</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

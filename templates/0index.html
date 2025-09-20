@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLOps Dashboard (Flask Single Page)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>MLOps Dashboard</h1>
+
+        <div class="model-list">
+            <h2>배포된 모델</h2>
+            {% if models %}
+                <ul>
+                    {% for model in models %}
+                        <li class="model-item" data-model-name="{{ model.model_name }}">
+                            <strong>{{ model.model_name }}</strong> (버전: {{ model.version }}) - 상태: <span class="status-{{ model.status | lower }}">{{ model.status }}</span>
+                            <br>
+                            배포일: {{ model.deployed_at }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>배포된 모델이 없습니다.</p>
+            {% endif %}
+        </div>
+
+        <div class="model-details" id="model-details">
+            <h2>모델 상세 정보</h2>
+            <p>모델을 선택하여 상세 정보를 확인하세요.</p>
+            </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

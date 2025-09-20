@@ -1,0 +1,37 @@
+[
+    {
+        "model_name": "Classification Model v1.0",
+        "version": "1.0",
+        "deployed_at": "2024-07-01 10:00:00",
+        "status": "Healthy",
+        "metrics": {
+            "accuracy": 0.92,
+            "precision": 0.88,
+            "recall": 0.95,
+            "f1_score": 0.91
+        },
+        "performance_history": [
+            {"date": "2024-07-01", "accuracy": 0.92},
+            {"date": "2024-07-02", "accuracy": 0.915},
+            {"date": "2024-07-03", "accuracy": 0.925},
+            {"date": "2024-07-04", "accuracy": 0.918},
+            {"date": "2024-07-05", "accuracy": 0.93}
+        ]
+    },
+    {
+        "model_name": "Regression Model v2.1",
+        "version": "2.1",
+        "deployed_at": "2024-07-03 14:30:00",
+        "status": "Healthy",
+        "metrics": {
+            "mae": 12.5,
+            "mse": 200.3,
+            "rmse": 14.15
+        },
+        "performance_history": [
+            {"date": "2024-07-03", "mae": 12.5},
+            {"date": "2024-07-04", "mae": 12.8},
+            {"date": "2024-07-05", "mae": 12.3}
+        ]
+    }
+]
